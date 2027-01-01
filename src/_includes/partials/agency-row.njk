@@ -1,5 +1,4 @@
 {% set agencyName = (agency.name if agency.name else "AG") | string %}
-{% set monogram = ((agencyName | slice(0, 2)) | string) | upper %}
 <article
   class="agency-row {% if agency.sponsored %}is-sponsored{% endif %}"
   id="agency-{{ agency.id }}"
@@ -18,8 +17,8 @@
   <div class="agency-row-main">
     <div class="row-rank {% if loop.index <= 3 %}top-3{% endif %}" data-rank-badge>{{ loop.index | padRank }}</div>
 
-    <div class="agency-logo">
-      {% if agency.logo and agency.logo != "monogram" %}
+    {% if agency.logo and agency.logo != "monogram" %}
+      <div class="agency-logo">
         <img
           src="{{ agency.logo }}"
           alt="{{ agencyName }} logo"
@@ -28,10 +27,8 @@
           loading="lazy"
           decoding="async"
         />
-      {% else %}
-        <span class="agency-logo-fallback" aria-hidden="true">{{ monogram }}</span>
-      {% endif %}
-    </div>
+      </div>
+    {% endif %}
 
     <div>
       <div class="row-title-line">
