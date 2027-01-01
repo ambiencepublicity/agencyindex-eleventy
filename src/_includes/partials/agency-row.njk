@@ -1,3 +1,5 @@
+{% set agencyName = (agency.name if agency.name else "AG") | string %}
+{% set monogram = ((agencyName | slice(0, 2)) | string) | upper %}
 <article
   class="agency-row {% if agency.sponsored %}is-sponsored{% endif %}"
   id="agency-{{ agency.id }}"
@@ -6,12 +8,12 @@
   data-reviews="{{ agency.reviewCount }}"
   data-budget="{{ agency.minBudget }}"
   data-service="{{ agency.primaryService }}"
-  data-services="{{ agency.services | join(',') }}"
-  data-industries="{{ agency.industries | join(',') }}"
+  data-services="{{ (agency.services or []) | join(',') }}"
+  data-industries="{{ (agency.industries or []) | join(',') }}"
   data-location="{{ agency.location }}"
   data-sponsored="{{ 'true' if agency.sponsored else 'false' }}"
   data-claimed="{{ 'true' if agency.claimed else 'false' }}"
-  data-search="{{ (agency.name + ' ' + agency.bestFor + ' ' + agency.summary + ' ' + (agency.services | join(' ')) + ' ' + (agency.specialties | join(' ')) + ' ' + (agency.industries | join(' ')) + ' ' + agency.location) | lower }}"
+  data-search="{{ (agencyName + ' ' + (agency.bestFor or '') + ' ' + (agency.summary or '') + ' ' + ((agency.services or []) | join(' ')) + ' ' + ((agency.specialties or []) | join(' ')) + ' ' + ((agency.industries or []) | join(' ')) + ' ' + (agency.location or '')) | lower }}"
 >
   <div class="agency-row-main">
     <div class="row-rank {% if loop.index <= 3 %}top-3{% endif %}" data-rank-badge>{{ loop.index | padRank }}</div>
@@ -20,14 +22,14 @@
       {% if agency.logo and agency.logo != "monogram" %}
         <img
           src="{{ agency.logo }}"
-          alt="{{ agency.name }} logo"
+          alt="{{ agencyName }} logo"
           width="48"
           height="48"
           loading="lazy"
           decoding="async"
         />
       {% else %}
-        <span class="agency-logo-fallback" aria-hidden="true">{{ agency.name | slice(0, 2) | upper }}</span>
+        <span class="agency-logo-fallback" aria-hidden="true">{{ monogram }}</span>
       {% endif %}
     </div>
 
@@ -35,9 +37,9 @@
       <div class="row-title-line">
         <h3 class="row-name">
           {% if agency.claimed %}
-            <a href="/profile/{{ agency.id }}/">{{ agency.name }}</a>
+            <a href="/profile/{{ agency.id }}/">{{ agencyName }}</a>
           {% else %}
-            {{ agency.name }}
+            {{ agencyName }}
           {% endif %}
         </h3>
         {% if agency.sponsored %}
@@ -57,10 +59,10 @@
         <span class="spec-item">HQ: <strong>{{ agency.location }}</strong></span>
       </div>
       <div class="service-tags">
-        {% for tag in (agency.specialties if (pageType == "service" or pageType == "listicle") else agency.services) %}
+        {% for tag in ((agency.specialties if (pageType == "service" or pageType == "listicle") else agency.services) or []) %}
           <span class="service-tag">{{ tag }}</span>
         {% endfor %}
-        {% for ind in agency.industries %}
+        {% for ind in (agency.industries or []) %}
           <span class="service-tag">{{ ind }}</span>
         {% endfor %}
       </div>
@@ -70,7 +72,7 @@
         class="btn btn-accent btn-sm"
         href="{{ agency.website }}?utm_source=digitalagencyradar&utm_medium=directory&utm_campaign={{ agency.id }}"
         target="_blank"
-        rel="{% if agency.sponsored %}nofollow sponsored noopener{% else %}noopener noreferrer{% endif %}"
+        rel="{% if agency.sponsored %}sponsored noopener noreferrer{% else %}noopener noreferrer{% endif %}"
       >
         Visit Website ↗
       </a>
