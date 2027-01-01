@@ -6,9 +6,8 @@ eleventyComputed:
 ---
 
 {% set listicleAgencies = agencies | hydrateListicle(entries or []) %}
-{% set locationLabel = (location or "Global") | string %}
-{% set serviceLabel = (service or serviceKey or "Digital Marketing") | string %}
-{% set introHtml = ((content or "") | string) | trim %}
+{% set locationLabel = location or "Global" %}
+{% set serviceLabel = service or serviceKey or "Digital Marketing" %}
 
 <section class="editorial-hero">
   <div class="container container-narrow-lg">
@@ -26,15 +25,16 @@ eleventyComputed:
       <div class="intro-copy"><p>{{ hero }}</p></div>
     {% endif %}
 
-    {% if introHtml %}
+    {# FIX: Added default("") to prevent crash if content is undefined #}
+    {% if (content | default("")) | trim %}
       <div class="intro-copy" id="hero-intro-more">
-        {{ introHtml | safe }}
+        {{ content | safe }}
       </div>
       <button type="button" class="btn btn-outline btn-sm" id="read-more-btn" aria-expanded="false">Read more ↓</button>
     {% endif %}
 
     <div class="hero-pills">
-      <span class="pill-dark">NO PAY-TO-RANK · {{ (locationLabel | upper) }} INDEX</span>
+      <span class="pill-dark">NO PAY-TO-RANK · {{ locationLabel | upper }} INDEX</span>
       <span class="pill-outline">{{ listicleAgencies.length }} AGENCIES REVIEWED</span>
       <span class="pill-outline">UPDATED {{ site.year }}</span>
     </div>
