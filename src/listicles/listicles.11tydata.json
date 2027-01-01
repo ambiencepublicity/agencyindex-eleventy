@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/listicle.njk",
+  "pageType": "listicle",
+  "permalink": "/{{ page.fileSlug }}/"
+}

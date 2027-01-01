@@ -1,0 +1,167 @@
+{
+  "name": "Digital Agency Radar",
+  "shortMark": "DAR",
+  "tagline": "Independent directory for discovering and comparing top digital marketing agencies by service, industry, and location.",
+  "year": 2027,
+  "countries": [
+    { "name": "Nigeria", "count": "165+", "href": "/agencies/nigeria/" },
+    { "name": "United States", "count": "680+", "href": "/agencies/united-states/" },
+    { "name": "United Kingdom", "count": "290+", "href": "/agencies/united-kingdom/" },
+    { "name": "Canada", "count": "145+", "href": "/agencies/canada/" },
+    { "name": "Germany", "count": "92+", "href": "/agencies/germany/" },
+    { "name": "Australia", "count": "84+", "href": "/agencies/australia/" },
+    { "name": "Remote", "label": "Remote / Global", "count": "410+", "href": "/agencies/remote/" }
+  ],
+  "cities": [
+    { "name": "Lagos", "label": "Lagos, Nigeria", "count": "120+", "href": "/agencies/lagos/" },
+    { "name": "Abuja", "label": "Abuja, Nigeria", "count": "45+", "href": "/agencies/abuja/" },
+    { "name": "New York", "label": "New York, US", "count": "195+", "href": "/agencies/new-york/" },
+    { "name": "London", "label": "London, UK", "count": "180+", "href": "/agencies/london/" },
+    { "name": "Austin", "label": "Austin, US", "count": "88+", "href": "/agencies/austin/" },
+    { "name": "San Francisco", "label": "San Francisco, US", "count": "124+", "href": "/agencies/san-francisco/" },
+    { "name": "Toronto", "label": "Toronto, Canada", "count": "96+", "href": "/agencies/toronto/" },
+    { "name": "Berlin", "label": "Berlin, Germany", "count": "64+", "href": "/agencies/berlin/" }
+  ],
+  "industries": [
+    { "name": "B2B SaaS", "label": "B2B SaaS & Software", "count": "210+", "href": "/b2b-saas-agencies/" },
+    { "name": "eCommerce", "label": "eCommerce & DTC Retail", "count": "245+", "href": "/ecommerce-agencies/" },
+    { "name": "FinTech", "label": "FinTech & Finance", "count": "115+", "href": "/fintech-agencies/" },
+    { "name": "Healthcare", "label": "Healthcare & MedTech", "count": "95+", "href": "/healthcare-agencies/" },
+    { "name": "Enterprise", "label": "Enterprise & Cloud", "count": "130+", "href": "/enterprise-agencies/" },
+    { "name": "Consumer", "label": "Consumer & Lifestyle", "count": "175+", "href": "/consumer-agencies/" }
+  ],
+  "featuredListings": [
+    {
+      "tag": "B2B & SAAS",
+      "title": "Best SEO Agencies for B2B SaaS Growth",
+      "service": "SEO",
+      "count": "18 Agencies",
+      "href": "/seo-agencies/"
+    },
+    {
+      "tag": "PERFORMANCE",
+      "title": "Top Google Ads & PPC Agencies",
+      "service": "Google Ads",
+      "count": "24 Agencies",
+      "href": "/google-ads-agencies/"
+    },
+    {
+      "tag": "ECOMMERCE",
+      "title": "Best Shopify & DTC Growth Agencies",
+      "service": "eCommerce",
+      "count": "16 Agencies",
+      "href": "/ecommerce-agencies/"
+    },
+    {
+      "tag": "CONTENT & PR",
+      "title": "Top Content Marketing & PR Agencies",
+      "service": "Content",
+      "count": "21 Agencies",
+      "href": "/content-marketing-agencies/"
+    }
+  ],
+  "homeCategories": [
+    {
+      "key": "SEO",
+      "title": "SEO & Organic Search",
+      "href": "/seo-agencies/",
+      "count": "340+ agencies",
+      "description": "Technical SEO, content architecture, link acquisition, and local or enterprise search.",
+      "tags": ["Technical SEO", "Link Building"],
+      "iconStyle": "forest",
+      "icon": "trend"
+    },
+    {
+      "key": "Google Ads",
+      "title": "Google Ads & PPC",
+      "href": "/google-ads-agencies/",
+      "count": "290+ agencies",
+      "description": "Search campaigns, Performance Max, Shopping feeds, and PPC conversion management.",
+      "tags": ["Google Ads", "PPC"],
+      "iconStyle": "accent",
+      "icon": "target"
+    },
+    {
+      "key": "Web Development",
+      "title": "Web Development",
+      "href": "/web-development-agencies/",
+      "count": "230+ agencies",
+      "description": "Custom websites, headless CMS builds, SaaS frontends, and technical performance engineering.",
+      "tags": ["Custom Builds", "Headless CMS"],
+      "iconStyle": "forest",
+      "icon": "code"
+    },
+    {
+      "key": "Social",
+      "title": "Social Media & Creator",
+      "href": "/social-media-agencies/",
+      "count": "215+ agencies",
+      "description": "Short-form video, TikTok & Reels production, creator whitelisting, and community.",
+      "tags": ["TikTok & Reels", "Influencers"],
+      "iconStyle": "accent",
+      "icon": "users"
+    },
+    {
+      "key": "eCommerce",
+      "title": "eCommerce & Retention",
+      "href": "/ecommerce-agencies/",
+      "count": "185+ agencies",
+      "description": "Shopify Plus scaling, Amazon advertising, Klaviyo email/SMS flows, and LTV growth.",
+      "tags": ["Shopify Plus", "Email & SMS"],
+      "iconStyle": "forest",
+      "icon": "cart"
+    },
+    {
+      "key": "Content",
+      "title": "Content Marketing & PR",
+      "href": "/content-marketing-agencies/",
+      "count": "160+ agencies",
+      "description": "Editorial strategy, subject-matter thought leadership, digital PR, and brand copy.",
+      "tags": ["Editorial", "Digital PR"],
+      "iconStyle": "accent",
+      "icon": "doc"
+    },
+    {
+      "key": "Full-Service",
+      "title": "Full-Service Digital",
+      "href": "/full-service-agencies/",
+      "count": "260+ agencies",
+      "description": "Integrated strategy, creative, paid media, search, and web analytics under one roof.",
+      "tags": ["Multi-Channel", "Strategy"],
+      "iconStyle": "forest",
+      "icon": "grid"
+    },
+    {
+      "key": "B2B SaaS",
+      "title": "B2B Demand Generation",
+      "href": "/b2b-demand-gen-agencies/",
+      "count": "145+ agencies",
+      "description": "Pipeline marketing, account-based orchestration, and CRM/RevOps alignment.",
+      "tags": ["Pipeline", "RevOps"],
+      "iconStyle": "accent",
+      "icon": "briefcase"
+    }
+  ],
+  "scoringPillars": [
+    {
+      "weight": "40% WEIGHT",
+      "title": "Aggregated Public Ratings",
+      "description": "Weighted score and review volume across Google, Clutch, and G2 public profiles."
+    },
+    {
+      "weight": "25% WEIGHT",
+      "title": "Pricing & Scope Clarity",
+      "description": "Published minimum project sizes, clear service focus, and verified active domains."
+    },
+    {
+      "weight": "20% WEIGHT",
+      "title": "Public Case Study Proof",
+      "description": "Published portfolio work with named clients and documented channel results."
+    },
+    {
+      "weight": "15% WEIGHT",
+      "title": "Profile Freshness",
+      "description": "Up-to-date team size, headquarters, and verified agency metadata."
+    }
+  ]
+}

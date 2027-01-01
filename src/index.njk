@@ -1,0 +1,291 @@
+---
+layout: layouts/base.njk
+pageType: home
+eleventyComputed:
+  pageTitle: "{{ site.name }} — Top Rated Digital Marketing Agencies Directory"
+submitButtonLabel: Submit Agency
+footerLabel: Independent Digital Marketing Directory
+---
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-layout">
+      <div>
+        <h1>Find &amp; Compare Top Digital Marketing Agencies.</h1>
+        <p class="hero-lead">
+          Explore vetted growth partners by service specialty, industry vertical, country, city, and published budget tier — built for fast, transparent shortlisting.
+        </p>
+
+        <div>
+          <span class="hero-guide-label">Category Guide</span>
+          <div class="guide-btn-row">
+            <a class="guide-link" href="/seo-agencies/">SEO Agencies →</a>
+            <a class="guide-link" href="/google-ads-agencies/">Google Ads &amp; PPC →</a>
+            <a class="guide-link" href="/web-development-agencies/">Web Development →</a>
+            <a class="guide-link" href="/ecommerce-agencies/">eCommerce →</a>
+            <a class="guide-link" href="/#categories">Social Media →</a>
+            <a class="guide-link" href="/#categories">Content &amp; PR →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-graphic" aria-hidden="true">
+        <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="24" width="352" height="272" rx="14" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+          <rect x="30" y="30" width="352" height="272" rx="14" fill="none" stroke="#E3D6BC" stroke-width="1.5" />
+          <rect x="66" y="184" width="52" height="82" rx="8" fill="#141413" />
+          <rect x="136" y="138" width="52" height="128" rx="8" fill="#174E36" />
+          <rect x="206" y="84" width="52" height="182" rx="8" fill="#FF5416" />
+          <rect x="276" y="118" width="52" height="148" rx="8" fill="#F3EAD6" stroke="#141413" stroke-width="1.8" />
+          <path d="M78 164 C132 146, 174 106, 232 62 C266 38, 304 48, 330 70" stroke="#141413" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="232" cy="62" r="6" fill="#FF5416" stroke="#141413" stroke-width="2" />
+          <circle cx="162" cy="118" r="5" fill="#174E36" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Full-Width Search Bar: Search Agency + Location Dropdown -->
+    <form class="filter-bar" id="filter-form">
+      <div class="filter-input-wrap">
+        <label for="f-query">Search Agency</label>
+        <input id="f-query" type="text" placeholder="Agency name, service, or industry..." />
+      </div>
+
+      <div class="filter-input-wrap">
+        <label for="f-location">Location</label>
+        <select id="f-location">
+          <option value="All">All Locations</option>
+          <optgroup label="Countries">
+            {% for c in site.countries %}
+              <option value="{{ c.name }}">{{ c.label or c.name }}</option>
+            {% endfor %}
+          </optgroup>
+          <optgroup label="Major Cities">
+            {% for city in site.cities %}
+              <option value="{{ city.name }}">{{ city.label or city.name }}</option>
+            {% endfor %}
+          </optgroup>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-accent">Search Agencies</button>
+    </form>
+  </div>
+</section>
+
+<!-- Featured Listings -->
+<section class="section section-paper-alt" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Curated Collections</div>
+        <h2 class="section-title">Featured Listings</h2>
+        <p class="section-sub">Explore our most-viewed agency shortlists across core growth channels and budgets.</p>
+      </div>
+    </div>
+
+    <div class="featured-grid">
+      {% for item in site.featuredListings %}
+        <button type="button" class="featured-card" data-filter-service="{{ item.service }}" data-filter-title="{{ item.title }}">
+          <span class="featured-tag">{{ item.tag }}</span>
+          <h3>{{ item.title }}</h3>
+          <div class="featured-meta">
+            <span>{{ item.count }}</span>
+            <span class="featured-arrow">Explore →</span>
+          </div>
+        </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Find Agencies by Category & Service -->
+<section class="section section-paper" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow forest">Grouped by Specialty</div>
+        <h2 class="section-title">Find Agencies by Category &amp; Service</h2>
+        <p class="section-sub">Select a marketing discipline to explore dedicated rankings or filter featured agencies.</p>
+      </div>
+    </div>
+
+    <div class="category-grid">
+      {% for cat in site.homeCategories %}
+        {% if cat.href %}
+          <a class="category-card" href="{{ cat.href }}">
+        {% else %}
+          <button type="button" class="category-card" data-filter-service="{{ cat.key }}" data-filter-title="Top Rated {{ cat.title }} Agencies">
+        {% endif %}
+            <div class="cat-top">
+              <div class="cat-icon {% if cat.iconStyle == 'forest' %}forest{% endif %}">
+                {% if cat.icon == 'trend' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                {% elif cat.icon == 'target' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                {% elif cat.icon == 'code' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                {% elif cat.icon == 'users' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                {% elif cat.icon == 'cart' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                {% elif cat.icon == 'doc' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                {% elif cat.icon == 'grid' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                {% elif cat.icon == 'pie' %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                {% else %}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                {% endif %}
+              </div>
+              <span class="cat-count">{{ cat.count }}</span>
+            </div>
+            <h3>{{ cat.title }}</h3>
+            <p>{{ cat.description }}</p>
+            <div class="cat-subtags">
+              {% for tag in cat.tags %}<span class="cat-subtag">{{ tag }}</span>{% endfor %}
+            </div>
+        {% if cat.href %}
+          </a>
+        {% else %}
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Top Rated Digital Marketing Agencies -->
+{% set homeAgencies = agencies | sortByScore %}
+<section class="section section-paper-alt" id="top-rated">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Select Featured Agencies</div>
+        <h2 class="section-title" id="active-list-title">Top Rated Digital Marketing Agencies</h2>
+        <p class="section-sub">A curated selection of high-performing digital marketing agencies ranked by verified public ratings, pricing clarity, and specialization.</p>
+      </div>
+    </div>
+
+    <div class="results-toolbar">
+      <span class="results-count" id="results-count">Showing {{ homeAgencies.length }} of {{ homeAgencies.length }} agencies</span>
+      <div class="toolbar-right">
+        <button type="button" class="reset-link" id="reset-btn">✕ Clear filters</button>
+        <select class="sort-select" id="sort-select" aria-label="Sort listings">
+          <option value="score">Sort: Directory Score</option>
+          <option value="rating">Sort: Public Rating</option>
+          <option value="budget-asc">Sort: Min. Budget (Low–High)</option>
+          <option value="reviews">Sort: Review Volume</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="directory-list" id="directory-list">
+      {% for agency in homeAgencies %}
+        {% include "partials/agency-row.njk" %}
+      {% endfor %}
+    </div>
+
+    <div class="empty-box" id="empty-box">
+      <h3 style="font-family:var(--font-display);margin-bottom:6px;">No matching agencies found</h3>
+      <p style="color:var(--ink-muted);font-size:0.9rem;margin-bottom:16px;">Try broadening your agency keyword or location filter.</p>
+      <button type="button" class="btn btn-ink btn-sm" id="empty-reset">Reset All Filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- Browse by Service, Industry, Country & Cities -->
+<section class="section section-paper" id="browse">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow forest">Directory Index</div>
+        <h2 class="section-title">Browse by Service, Industry, Country &amp; Cities</h2>
+        <p class="section-sub">Jump directly to specialized agency directories across channels, verticals, and global hubs.</p>
+      </div>
+    </div>
+
+    <div class="taxonomy-grid">
+      <div class="tax-card">
+        <h3>By Service</h3>
+        <ul class="tax-list">
+          <li><a class="tax-link" href="/seo-agencies/"><span>SEO &amp; Organic Search</span><span class="tax-count">340+</span></a></li>
+          <li><a class="tax-link" href="/google-ads-agencies/"><span>Google Ads &amp; PPC</span><span class="tax-count">290+</span></a></li>
+          <li><a class="tax-link" href="/web-development-agencies/"><span>Web Development</span><span class="tax-count">230+</span></a></li>
+          <li><a class="tax-link" href="/ecommerce-agencies/"><span>eCommerce Growth</span><span class="tax-count">185+</span></a></li>
+          <li><button type="button" class="tax-btn" data-filter-service="Social"><span>Social Media &amp; Creator</span><span class="tax-count">215+</span></button></li>
+          <li><button type="button" class="tax-btn" data-filter-service="Content"><span>Content &amp; Digital PR</span><span class="tax-count">160+</span></button></li>
+          <li><button type="button" class="tax-btn" data-filter-service="Full-Service"><span>Full-Service Digital</span><span class="tax-count">260+</span></button></li>
+        </ul>
+      </div>
+
+      <div class="tax-card">
+        <h3>By Industry</h3>
+        <ul class="tax-list">
+          {% for ind in site.industries %}
+            <li><button type="button" class="tax-btn" data-filter-industry="{{ ind.name }}"><span>{{ ind.label }}</span><span class="tax-count">{{ ind.count }}</span></button></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="tax-card">
+        <h3>By Country</h3>
+        <ul class="tax-list">
+          {% for c in site.countries %}
+            {% if loop.index <= 6 %}
+              <li><button type="button" class="tax-btn" data-filter-location="{{ c.name }}"><span>{{ c.label or c.name }}</span><span class="tax-count">{{ c.count }}</span></button></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="tax-card">
+        <h3>By Cities</h3>
+        <ul class="tax-list">
+          {% for city in site.cities %}
+            {% if loop.index <= 6 %}
+              <li><button type="button" class="tax-btn" data-filter-location="{{ city.name }}"><span>{{ city.name }}</span><span class="tax-count">{{ city.count }}</span></button></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scoring Methodology -->
+<section class="criteria-band" id="scoring">
+  <div class="container">
+    <div class="criteria-grid">
+      <div>
+        <div class="section-eyebrow">Transparent Methodology</div>
+        <h2 class="section-title">How Our Directory Score Works</h2>
+        <p>Every agency is evaluated using consistent, verifiable public signals — no paid ranking boosts, no hidden placement fees.</p>
+      </div>
+      <div class="signal-grid">
+        {% for pillar in site.scoringPillars %}
+          <div class="signal-card">
+            <div class="signal-weight">{{ pillar.weight }}</div>
+            <h4>{{ pillar.title }}</h4>
+            <p>{{ pillar.description }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Submit Band -->
+<section class="section section-paper">
+  <div class="container">
+    <div class="submit-box">
+      <div>
+        <h2>Own or Manage a Digital Marketing Agency?</h2>
+        <p>Submit your agency profile to be listed across our service, industry, country, and city directories. Free standard listing with quick domain verification.</p>
+      </div>
+      <button type="button" class="btn btn-accent" data-open-submit>Submit Your Agency →</button>
+    </div>
+  </div>
+</section>

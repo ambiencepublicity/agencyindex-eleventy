@@ -1,0 +1,99 @@
+<article
+  class="agency-row {% if agency.sponsored %}is-sponsored{% endif %}"
+  id="agency-{{ agency.id }}"
+  data-score="{{ agency.directoryScore }}"
+  data-rating="{{ agency.publicRating }}"
+  data-reviews="{{ agency.reviewCount }}"
+  data-budget="{{ agency.minBudget }}"
+  data-service="{{ agency.primaryService }}"
+  data-services="{{ agency.services | join(',') }}"
+  data-industries="{{ agency.industries | join(',') }}"
+  data-location="{{ agency.location }}"
+  data-sponsored="{{ 'true' if agency.sponsored else 'false' }}"
+  data-claimed="{{ 'true' if agency.claimed else 'false' }}"
+  data-search="{{ (agency.name + ' ' + agency.bestFor + ' ' + agency.summary + ' ' + (agency.services | join(' ')) + ' ' + (agency.specialties | join(' ')) + ' ' + (agency.industries | join(' ')) + ' ' + agency.location) | lower }}"
+>
+  <div class="agency-row-main">
+    <div class="row-rank {% if loop.index <= 3 %}top-3{% endif %}" data-rank-badge>{{ loop.index | padRank }}</div>
+
+    <div class="agency-logo">
+      {% if agency.logo and agency.logo != "monogram" %}
+        <img
+          src="{{ agency.logo }}"
+          alt="{{ agency.name }} logo"
+          width="48"
+          height="48"
+          loading="lazy"
+          decoding="async"
+        />
+      {% else %}
+        <span class="agency-logo-fallback" aria-hidden="true">{{ agency.name | slice(0, 2) | upper }}</span>
+      {% endif %}
+    </div>
+
+    <div>
+      <div class="row-title-line">
+        <h3 class="row-name">
+          {% if agency.claimed %}
+            <a href="/profile/{{ agency.id }}/">{{ agency.name }}</a>
+          {% else %}
+            {{ agency.name }}
+          {% endif %}
+        </h3>
+        {% if agency.sponsored %}
+          <span class="sponsored-badge">Sponsored</span>
+        {% endif %}
+        {% if agency.claimed %}
+          <span class="claimed-badge">Claimed</span>
+        {% endif %}
+        <span class="best-for-pill">{{ agency.bestFor }}</span>
+        <span class="score-chip">SCORE {{ agency.directoryScore }}/100</span>
+      </div>
+      <p class="row-summary">{{ agency.summary }}</p>
+      <div class="row-specs">
+        <span class="spec-item">Min. Budget: <strong>{{ agency.minBudgetLabel }}</strong></span>
+        <span class="spec-item">Public Rating: <strong>★ {{ agency.publicRating }} ({{ agency.reviewCount }})</strong></span>
+        <span class="spec-item">Team: <strong>{{ agency.teamSize }}</strong></span>
+        <span class="spec-item">HQ: <strong>{{ agency.location }}</strong></span>
+      </div>
+      <div class="service-tags">
+        {% for tag in (agency.specialties if (pageType == "service" or pageType == "listicle") else agency.services) %}
+          <span class="service-tag">{{ tag }}</span>
+        {% endfor %}
+        {% for ind in agency.industries %}
+          <span class="service-tag">{{ ind }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="row-actions">
+      <a
+        class="btn btn-accent btn-sm"
+        href="{{ agency.website }}?utm_source=digitalagencyradar&utm_medium=directory&utm_campaign={{ agency.id }}"
+        target="_blank"
+        rel="{% if agency.sponsored %}nofollow sponsored noopener{% else %}noopener noreferrer{% endif %}"
+      >
+        Visit Website ↗
+      </a>
+      {% if agency.claimed %}
+        <a class="btn btn-outline btn-sm" href="/profile/{{ agency.id }}/">View Profile</a>
+      {% else %}
+        <button type="button" class="btn btn-outline btn-sm" data-claim-agency="{{ agency.id }}" data-open-submit>Claim Listing</button>
+      {% endif %}
+      <button type="button" class="btn btn-outline btn-sm" data-expand="{{ agency.id }}">Specs &amp; Data ▾</button>
+    </div>
+  </div>
+  <div class="row-details" id="details-{{ agency.id }}">
+    <div class="detail-box">
+      <div class="detail-box-label">Pricing Model</div>
+      <div class="detail-box-val">{{ agency.pricingModel }} ({{ agency.minBudgetLabel }})</div>
+    </div>
+    <div class="detail-box">
+      <div class="detail-box-label">Aggregated Rating Sources</div>
+      <div class="detail-box-val">{{ agency.ratingSources }}</div>
+    </div>
+    <div class="detail-box">
+      <div class="detail-box-label">Founded · Verification</div>
+      <div class="detail-box-val">Est. {{ agency.founded }} · {% if agency.claimed %}Claimed &amp; Verified{% else %}Domain Verified{% endif %}</div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,257 @@
+[
+  {
+    "slug": "seo-agencies",
+    "serviceKey": "SEO",
+    "breadcrumbLabel": "SEO Agencies",
+    "pageTitle": "Top SEO Agencies in the World",
+    "h1": "Top SEO Agencies in the World.",
+    "submitLabel": "Submit SEO Agency",
+    "introVisible": [
+      "Organic search remains one of the highest-compounding customer acquisition channels for modern businesses—yet separating true search engineers from generalist retainers has never been harder. This global directory ranks leading SEO agencies across North America, Europe, Africa, and Asia-Pacific regardless of industry or company size.",
+      "Every agency featured below is evaluated on verifiable public ratings, published pricing transparency, technical and editorial depth, and documented organic growth outcomes across competitive search markets."
+    ],
+    "introHidden": [
+      "Whether you are migrating a high-SKU eCommerce catalog, scaling bottom-of-funnel B2B SaaS pipeline, expanding into multilingual international markets, or improving visibility across traditional search and AI-assisted discovery, the right SEO partner should tie every technical sprint and content asset directly to measurable revenue. Use the glance comparison table below to benchmark budgets and specialties before reviewing each agency's full profile."
+    ],
+    "railLabel": "SEO Sub-Directories",
+    "subDirectories": [
+      { "label": "Technical SEO", "href": "/services/seo-agencies/technical/" },
+      { "label": "B2B SaaS SEO", "href": "/services/seo-agencies/b2b-saas/" },
+      { "label": "eCommerce SEO", "href": "/services/seo-agencies/ecommerce/" },
+      { "label": "Link Building & PR", "href": "/services/seo-agencies/link-building/" },
+      { "label": "Enterprise SEO", "href": "/services/seo-agencies/enterprise/" }
+    ],
+    "glanceTitle": "Top Global SEO Agencies at a Glance",
+    "glanceSub": "Benchmark core specialties, headquarters, minimum monthly budgets, and public ratings side by side.",
+    "listingSub": "Detailed profiles of leading global SEO agencies spanning technical search, B2B SaaS, eCommerce, enterprise migrations, and digital PR.",
+    "howTo": {
+      "title": "How to Choose the Right SEO Agency",
+      "subtitle": "A practical framework for vetting technical depth, commercial accountability, and pricing structure before signing an organic search retainer.",
+      "lead": [
+        "Hiring an SEO agency is rarely about finding the team with the flashiest pitch deck—it is about matching your website's actual bottleneck to an operator with proven depth in that exact discipline. A 500,000-page eCommerce store struggling with crawl budget and faceted navigation needs a very different partner than a Series B SaaS company building bottom-of-funnel comparison pages.",
+        "Before shortlisting three agencies from the global rankings above, evaluate every prospective partner against five concrete operational criteria:"
+      ],
+      "criteria": [
+        {
+          "num": "01",
+          "title": "Audit Their Technical & Engineering Fluency",
+          "text": "Modern SEO sits close to product engineering. Ask how the agency handles JavaScript rendering, Core Web Vitals, log-file analysis, structured data, and staging QA during site migrations—and whether they deliver developer-ready tickets instead of generic automated PDF checklists."
+        },
+        {
+          "num": "02",
+          "title": "Demand Pipeline & Revenue Attribution—Not Just Traffic",
+          "text": "Raw impressions and top-of-funnel blog visits can rise while revenue stays flat. Top SEO agencies connect Google Search Console and GA4 data directly to CRM opportunities, qualified demo requests, or organic checkout revenue so every quarter is measured on commercial impact."
+        },
+        {
+          "num": "03",
+          "title": "Verify Ethical Link Acquisition & E-E-A-T Standards",
+          "text": "Ask to see real live placements earned for past clients. Reputable agencies earn authority through original research, digital PR, partner ecosystems, and genuinely useful editorial assets—never through paid link farms or private blog networks."
+        },
+        {
+          "num": "04",
+          "title": "Confirm Who Actually Works on Your Account",
+          "text": "Many agencies pitch with senior partners and hand execution to junior account managers after onboarding. Clarify the exact strategist-to-client ratio, meet the day-to-day lead before signing, and confirm monthly sprint cadences and reporting access."
+        },
+        {
+          "num": "05",
+          "title": "Protect Full Ownership of Content, Data & Contracts",
+          "text": "Ensure your company retains 100% ownership of Google Analytics, Search Console, published articles, and custom schema scripts. Prefer clear 90-day milestone roadmaps with transparent termination terms over rigid 12-month lock-in contracts."
+        }
+      ],
+      "pricingTiers": [
+        {
+          "name": "Local & Regional SEO",
+          "price": "$1.5k – $4k/mo",
+          "scope": "Google Business Profile, local landing pages, citations, and core on-page SEO."
+        },
+        {
+          "name": "Growth, SaaS & eCommerce",
+          "price": "$5k – $12k/mo",
+          "scope": "Technical sprints, ongoing BOFU content engines, CRO alignment, and editorial links."
+        },
+        {
+          "name": "Enterprise & Global SEO",
+          "price": "$15k – $35k+/mo",
+          "scope": "International hreflang, multi-domain migrations, digital PR, and dedicated pods."
+        }
+      ],
+      "redFlags": [
+        "Guaranteed #1 Google rankings — no agency controls search engine algorithms.",
+        "Secretive link building methods — refusal to share live placement examples signals spam risk.",
+        "Automated content dumps — publishing unedited AI volume without subject-matter review hurts authority.",
+        "No discovery audit — pitching a fixed package without inspecting your site's technical health."
+      ]
+    },
+    "faqs": [
+      {
+        "q": "How long does it take to see measurable ROI from an SEO agency?",
+        "a": "Technical fixes, indexation cleanup, and optimization of existing high-intent pages typically produce early ranking and traffic gains within 60 to 90 days. Compounding non-branded pipeline and net-new organic revenue generally mature over 6 to 9 months, depending on your domain authority, engineering speed, and market competitiveness."
+      },
+      {
+        "q": "What is the difference between a specialist SEO agency and a full-service agency?",
+        "a": "Specialist SEO agencies go deep on technical architecture, crawl optimization, programmatic content, and digital PR—making them ideal when organic search is a core acquisition channel. Full-service agencies are stronger when you want SEO coordinated tightly with paid search, social media, and brand creative under one strategic roof."
+      },
+      {
+        "q": "How much do top global SEO agencies charge per month?",
+        "a": "Small business and local SEO retainers generally range from $1,500 to $4,000 per month. Mid-market B2B SaaS and eCommerce growth retainers typically sit between $5,000 and $12,000 per month, while enterprise and multi-country organic programs commonly start at $15,000+ per month."
+      },
+      {
+        "q": "Can I hire a remote or international SEO agency outside my country?",
+        "a": "Yes. Most leading SEO agencies operate remotely across time zones. Prioritize proven category expertise, native-level editorial quality for your target audience, and strong communication overlap over physical proximity."
+      },
+      {
+        "q": "Do modern SEO agencies also optimize for AI search and generative engines?",
+        "a": "Leading search agencies now integrate traditional technical SEO with Generative Engine Optimization (GEO)—focusing on clean structured schema, authoritative third-party brand citations, original first-party data, and clear answer-first formatting."
+      },
+      {
+        "q": "Should we build an in-house SEO team or hire an external agency?",
+        "a": "An agency gives you immediate access to technical engineers, strategists, editors, and digital PR specialists for less than the fully loaded cost of hiring two full-time senior specialists. Many high-growth teams use a hybrid model."
+      },
+      {
+        "q": "How are agencies ranked on this global SEO list?",
+        "a": "Rankings are calculated using consistent, verifiable public signals: aggregated client ratings across Google, Clutch, and G2 (40%), pricing and scope transparency (25%), published case study proof (20%), and profile freshness and domain verification (15%)."
+      },
+      {
+        "q": "What deliverables should I expect in the first 90 days?",
+        "a": "A strong first 90 days should include a prioritized technical audit with developer-ready fixes, keyword and competitor gap mapping tied to buyer intent, conversion tracking verification, optimization of existing revenue pages, and the first wave of new content live."
+      }
+    ]
+  },
+  {
+    "slug": "paid-media-agencies",
+    "serviceKey": "Paid Media",
+    "breadcrumbLabel": "Paid Media Agencies",
+    "pageTitle": "Top Paid Media & PPC Agencies in the World",
+    "h1": "Top Paid Media & PPC Agencies in the World.",
+    "submitLabel": "Submit PPC Agency",
+    "introVisible": [
+      "Paid acquisition scales revenue faster than almost any other channel when creative testing, audience architecture, and unit-economics tracking work in lockstep. This global directory highlights top-rated paid media and PPC agencies managing Google Ads, Meta, LinkedIn ABM, and TikTok budgets worldwide.",
+      "Every listed agency is ranked using public client reviews, transparent pricing models, and verified performance focus across B2B SaaS, eCommerce, and enterprise verticals."
+    ],
+    "introHidden": [
+      "Whether you are scaling profitable DTC customer acquisition or building multi-touch LinkedIn ABM funnels tied directly to Salesforce pipeline, compare minimum budgets, hourly/retainer structures, and public ratings below before booking discovery calls."
+    ],
+    "railLabel": "Paid Media Sub-Directories",
+    "subDirectories": [
+      { "label": "Google Ads & Search", "href": "/services/paid-media-agencies/google-ads/" },
+      { "label": "Meta & Paid Social", "href": "/services/paid-media-agencies/paid-social/" },
+      { "label": "LinkedIn B2B ABM", "href": "/services/paid-media-agencies/linkedin-abm/" }
+    ],
+    "glanceTitle": "Top Global Paid Media Agencies at a Glance",
+    "glanceSub": "Compare global PPC and performance creative agencies by core specialty, HQ, minimum budget, and rating.",
+    "listingSub": "Detailed profiles of leading global paid media and PPC agencies.",
+    "howTo": {
+      "title": "How to Choose the Right Paid Media Agency",
+      "subtitle": "Key criteria for evaluating media buyers on profit contribution, creative velocity, and account ownership.",
+      "lead": [
+        "Great paid media agencies focus on contribution margin, blended MER, and qualified pipeline—not vanity click-through rates. Use the checklist below when interviewing prospective partners:"
+      ],
+      "criteria": [
+        {
+          "num": "01",
+          "title": "Insist on Full Ad Account Ownership",
+          "text": "Your business should always own its Google Ads, Meta Business Manager, and LinkedIn Campaign Manager accounts so historical pixel and conversion data stay with you."
+        },
+        {
+          "num": "02",
+          "title": "Evaluate Creative Testing Velocity",
+          "text": "In modern paid social and Performance Max, creative is the primary targeting lever. Ask how many new ad concepts and landing page variants are shipped monthly."
+        },
+        {
+          "num": "03",
+          "title": "Align Fee Structure With Growth Stage",
+          "text": "Compare flat monthly retainers against percentage-of-ad-spend tiers to ensure incentives stay aligned as spend scales."
+        }
+      ],
+      "pricingTiers": [
+        {
+          "name": "Growth Retainer",
+          "price": "$3k – $7k/mo",
+          "scope": "Single or dual-channel campaign management for $15k–$75k monthly ad spend."
+        },
+        {
+          "name": "Scale & Creative Pod",
+          "price": "$8k – $18k/mo",
+          "scope": "Multi-channel media buying, weekly creative sprints, and attribution reporting."
+        }
+      ],
+      "redFlags": [
+        "Refusal to grant admin ownership of ad accounts.",
+        "Reporting only ROAS on branded search terms without incrementality context."
+      ]
+    },
+    "faqs": [
+      {
+        "q": "How do paid media agencies typically charge?",
+        "a": "Most agencies charge either a flat monthly retainer ($3,000–$15,000+) or 10%–15% of monthly ad spend with a minimum monthly fee."
+      },
+      {
+        "q": "How quickly can a PPC agency improve campaign performance?",
+        "a": "Account restructuring, wasted-spend exclusions, and conversion tracking fixes typically show efficiency gains within 30 to 45 days."
+      }
+    ]
+  },
+  {
+    "slug": "ecommerce-agencies",
+    "serviceKey": "eCommerce",
+    "breadcrumbLabel": "eCommerce Agencies",
+    "pageTitle": "Top eCommerce Growth Agencies in the World",
+    "h1": "Top eCommerce Growth Agencies in the World.",
+    "submitLabel": "Submit eCommerce Agency",
+    "introVisible": [
+      "Scaling an online store profitably requires tight coordination across acquisition, conversion rate optimization, and repeat-purchase retention. This global directory ranks top eCommerce marketing agencies specializing in Shopify Plus, DTC paid media, Klaviyo lifecycle CRM, and organic store growth."
+    ],
+    "introHidden": [
+      "Compare leading eCommerce growth partners worldwide by minimum monthly budget, platform specialization, and verified public ratings below."
+    ],
+    "railLabel": "eCommerce Sub-Directories",
+    "subDirectories": [
+      { "label": "Shopify Plus Growth", "href": "/services/ecommerce-agencies/shopify/" },
+      { "label": "Email & SMS Retention", "href": "/services/ecommerce-agencies/retention/" },
+      { "label": "eCommerce SEO", "href": "/services/seo-agencies/ecommerce/" }
+    ],
+    "glanceTitle": "Top Global eCommerce Agencies at a Glance",
+    "glanceSub": "Benchmark global eCommerce acquisition and retention partners side by side.",
+    "listingSub": "Detailed profiles of leading eCommerce growth agencies worldwide.",
+    "howTo": {
+      "title": "How to Choose an eCommerce Growth Agency",
+      "subtitle": "Evaluate partners on blended MER, repeat purchase rate, and platform fluency.",
+      "lead": [
+        "Prioritize agencies that understand gross margins, inventory constraints, and LTV:CAC payback windows—not just top-line store sessions."
+      ],
+      "criteria": [
+        {
+          "num": "01",
+          "title": "Verify Platform & Stack Experience",
+          "text": "Confirm hands-on experience with your exact stack (Shopify Plus, Klaviyo, Triple Whale, Northbeam, or Amazon Seller Central)."
+        },
+        {
+          "num": "02",
+          "title": "Balance Acquisition With Retention",
+          "text": "Rising ad CPMs make email, SMS, and post-purchase CRO essential to holding healthy contribution margins."
+        }
+      ],
+      "pricingTiers": [
+        {
+          "name": "Retention / Single Channel",
+          "price": "$3k – $6k/mo",
+          "scope": "Klaviyo email/SMS automation or focused paid social management."
+        },
+        {
+          "name": "Full-Funnel DTC Growth",
+          "price": "$8k – $20k/mo",
+          "scope": "Paid acquisition, creative production, CRO testing, and lifecycle CRM."
+        }
+      ],
+      "redFlags": [
+        "Optimizing solely for platform-reported ROAS without tracking blended MER or contribution margin."
+      ]
+    },
+    "faqs": [
+      {
+        "q": "What percentage of eCommerce revenue should come from email and SMS?",
+        "a": "Well-optimized DTC brands typically generate 25% to 40% of total store revenue from automated lifecycle flows and segmented email/SMS campaigns."
+      }
+    ]
+  }
+]

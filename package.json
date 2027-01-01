@@ -1,0 +1,13 @@
+{
+  "name": "agencyindex-eleventy",
+  "version": "1.0.0",
+  "description": "AgencyIndex — Scalable Eleventy (11ty) static site for a digital marketing agency directory",
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

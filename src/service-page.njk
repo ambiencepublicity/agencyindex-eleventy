@@ -1,0 +1,284 @@
+---
+layout: layouts/base.njk
+pageType: service
+pagination:
+  data: services
+  size: 1
+  alias: service
+permalink: "/services/{{ service.slug }}/"
+eleventyComputed:
+  pageTitle: "{{ service.pageTitle }} — {{ site.name }}"
+  submitButtonLabel: "{{ service.submitLabel }}"
+  footerLabel: "{{ service.pageTitle }}"
+---
+
+{% set serviceAgencies = agencies | byService(service.serviceKey) | sortByScore %}
+
+<!-- Editorial Service Hero (No Search Box, 70/30 Read More Intro) -->
+<section class="hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/#categories">Services</a>
+      <span>/</span>
+      <span class="current">{{ service.breadcrumbLabel }}</span>
+    </nav>
+
+    <div class="hero-service-grid">
+      <div>
+        <h1>{{ service.h1 }}</h1>
+
+        <div class="hero-intro">
+          {% for para in service.introVisible %}
+            <p>{{ para }}</p>
+          {% endfor %}
+
+          {% if service.introHidden and service.introHidden.length %}
+            <div class="hero-intro-more" id="hero-intro-more">
+              {% for para in service.introHidden %}
+                <p>{{ para }}</p>
+              {% endfor %}
+            </div>
+            <button type="button" class="read-more-btn" id="read-more-btn" aria-expanded="false">Read more ↓</button>
+          {% endif %}
+        </div>
+      </div>
+
+      <aside class="hero-rail">
+        <span class="rail-label">{{ service.railLabel }}</span>
+        <div class="rail-links">
+          {% for sub in service.subDirectories %}
+            <a class="rail-link" href="{{ sub.href }}"><span>{{ sub.label }}</span><span>→</span></a>
+          {% endfor %}
+        </div>
+        <div class="rail-note">
+          NO PAY-TO-RANK · GLOBAL INDEX<br />
+          {{ serviceAgencies.length }} RANKED AGENCIES
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Agency Glance Comparison Table -->
+<section class="section section-paper-alt" id="at-a-glance">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Quick Comparison</div>
+        <h2 class="section-title">{{ service.glanceTitle }}</h2>
+        <p class="section-sub">{{ service.glanceSub }}</p>
+      </div>
+    </div>
+
+    <div class="glance-box">
+      <div class="glance-box-head">
+        <strong>{{ service.pageTitle }} — Comparison Table</strong>
+        <span>Click any agency name to jump to its full profile</span>
+      </div>
+      <div class="table-scroll">
+        <table class="glance-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Agency</th>
+              <th>Best For</th>
+              <th>Headquarters</th>
+              <th>Min. Budget</th>
+              <th>Public Rating</th>
+              <th>Website</th>
+            </tr>
+          </thead>
+          <tbody id="glance-tbody">
+            {% for agency in serviceAgencies %}
+              <tr data-agency-id="{{ agency.id }}">
+                <td class="rank-mono">#{{ loop.index | padRank }}</td>
+                <td><a class="glance-name" href="#agency-{{ agency.id }}">{{ agency.name }}</a></td>
+                <td><span class="best-for-pill">{{ agency.bestFor }}</span></td>
+                <td>{{ agency.hqShort }}</td>
+                <td style="font-family:var(--font-mono);font-size:0.8rem;">{{ agency.minBudgetLabel }}</td>
+                <td style="font-family:var(--font-mono);font-size:0.8rem;">★ {{ agency.publicRating }} ({{ agency.reviewCount }})</td>
+                <td><a class="glance-link" href="{{ agency.website }}" target="_blank" rel="noopener noreferrer">Visit ↗</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Full Global Service Listing -->
+<section class="section section-paper" id="directory">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Global Rankings</div>
+        <h2 class="section-title" id="active-list-title">{{ service.pageTitle }}</h2>
+        <p class="section-sub">{{ service.listingSub }}</p>
+      </div>
+    </div>
+
+    <div class="results-toolbar">
+      <span class="results-count" id="results-count">Showing {{ serviceAgencies.length }} of {{ serviceAgencies.length }} agencies</span>
+      <select class="sort-select" id="sort-select" aria-label="Sort agencies">
+        <option value="score">Sort: Directory Score</option>
+        <option value="rating">Sort: Public Rating</option>
+        <option value="budget-asc">Sort: Min. Budget (Low–High)</option>
+        <option value="reviews">Sort: Review Volume</option>
+      </select>
+    </div>
+
+    <div class="directory-list" id="directory-list">
+      {% for agency in serviceAgencies %}
+        {% include "partials/agency-row.njk" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- How to Choose Content Section -->
+<section class="section section-paper-alt" id="how-to-choose">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Buyer Playbook</div>
+        <h2 class="section-title">{{ service.howTo.title }}</h2>
+        <p class="section-sub">{{ service.howTo.subtitle }}</p>
+      </div>
+    </div>
+
+    <div class="howto-layout">
+      <article class="howto-article">
+        {% for para in service.howTo.lead %}
+          <p>{{ para }}</p>
+        {% endfor %}
+
+        <div class="criteria-steps">
+          {% for step in service.howTo.criteria %}
+            <div class="criteria-step">
+              <div class="criteria-num">{{ step.num }}</div>
+              <div>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.text }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </article>
+
+      <aside class="howto-sidebar">
+        <div class="side-card">
+          <h3>Global Pricing Benchmarks</h3>
+          <div class="tier-list">
+            {% for tier in service.howTo.pricingTiers %}
+              <div class="tier-row">
+                <div class="tier-row-top">
+                  <strong>{{ tier.name }}</strong>
+                  <span class="tier-price">{{ tier.price }}</span>
+                </div>
+                <span>{{ tier.scope }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>Red Flags to Watch Out For</h3>
+          <ul class="redflag-list">
+            {% for flag in service.howTo.redFlags %}
+              <li>{{ flag }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Rich FAQ Section -->
+<section class="section section-paper" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow">Common Questions</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Straightforward answers on ROI timelines, pricing models, and hiring a global agency partner.</p>
+      </div>
+    </div>
+
+    <div class="faq-grid">
+      {% for item in service.faqs %}
+        <div class="faq-item {% if loop.index <= 2 %}open{% endif %}">
+          <button type="button" class="faq-q">
+            <span>{{ item.q }}</span>
+            <span class="faq-icon">{% if loop.index <= 2 %}−{% else %}+{% endif %}</span>
+          </button>
+          <div class="faq-a">{{ item.a }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Targeted Directories -->
+<section class="section section-paper-alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow forest">Targeted Directories</div>
+        <h2 class="section-title">Explore {{ service.breadcrumbLabel }} by Industry, Country &amp; Cities</h2>
+        <p class="section-sub">Jump directly to a focused vertical or regional agency directory.</p>
+      </div>
+    </div>
+
+    <div class="taxonomy-grid-3">
+      <div class="tax-card">
+        <h3>By Industry</h3>
+        <ul class="tax-list">
+          {% for ind in site.industries %}
+            {% if loop.index <= 5 %}
+              <li><a class="tax-link" href="/services/{{ service.slug }}/{{ ind.name | lower | replace(' ', '-') }}/"><span>{{ ind.label }}</span><span class="tax-count">{{ ind.count }}</span></a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="tax-card">
+        <h3>By Country</h3>
+        <ul class="tax-list">
+          {% for c in site.countries %}
+            {% if loop.index <= 5 %}
+              <li><a class="tax-link" href="/services/{{ service.slug }}/{{ c.name | lower | replace(' ', '-') }}/"><span>{{ service.breadcrumbLabel }} in {{ c.name }}</span><span class="tax-count">{{ c.count }}</span></a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="tax-card">
+        <h3>By Cities</h3>
+        <ul class="tax-list">
+          {% for city in site.cities %}
+            {% if loop.index <= 5 %}
+              <li><a class="tax-link" href="/services/{{ service.slug }}/{{ city.name | lower | replace(' ', '-') }}/"><span>{{ service.breadcrumbLabel }} in {{ city.name }}</span><span class="tax-count">{{ city.count }}</span></a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Submit CTA -->
+<section class="section section-paper">
+  <div class="container">
+    <div class="submit-box">
+      <div>
+        <h2>Run a Top-Performing Agency?</h2>
+        <p>Submit your standardized agency profile to be considered for our global rankings and regional directories.</p>
+      </div>
+      <button type="button" class="btn btn-accent" data-open-submit>{{ service.submitLabel }} →</button>
+    </div>
+  </div>
+</section>

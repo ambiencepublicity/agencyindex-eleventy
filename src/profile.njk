@@ -1,0 +1,84 @@
+---
+layout: layouts/base.njk
+pageType: profile
+pagination:
+  data: claimedAgencies
+  size: 1
+  alias: agency
+permalink: "/profile/{{ agency.id }}/"
+eleventyComputed:
+  pageTitle: "{{ agency.name }} — Verified Profile | {{ site.name }}"
+---
+
+<section class="section">
+  <div class="container">
+    <p><a href="/agencies/">← Back to all agencies</a></p>
+
+    <div class="profile-header">
+      <div class="agency-logo">
+        {% if agency.logo and agency.logo != "monogram" %}
+          <img
+            src="{{ agency.logo }}"
+            alt="{{ agency.name }} logo"
+            width="64"
+            height="64"
+            loading="eager"
+            decoding="async"
+          />
+        {% else %}
+          <span class="agency-logo-fallback" aria-hidden="true">
+            {{ agency.name | slice(0, 2) | upper }}
+          </span>
+        {% endif %}
+      </div>
+
+      <div>
+        <span class="badge">Claimed Profile</span>
+        <h1>{{ agency.name }}</h1>
+        <p>{{ agency.bestFor }} · {{ agency.location }}</p>
+      </div>
+    </div>
+
+    <p>{{ agency.summary }}</p>
+
+    <dl class="profile-meta">
+      <div><dt>Score</dt><dd>{{ agency.directoryScore }}/100</dd></div>
+      <div><dt>Rating</dt><dd>{{ agency.publicRating }} ({{ agency.reviewCount }} reviews)</dd></div>
+      <div><dt>Min Budget</dt><dd>{{ agency.minBudgetLabel }}</dd></div>
+      <div><dt>Team Size</dt><dd>{{ agency.teamSize }}</dd></div>
+      <div><dt>Pricing</dt><dd>{{ agency.pricingModel }}</dd></div>
+    </dl>
+
+    {% if agency.services and agency.services.length %}
+      <h2>Services</h2>
+      <ul>
+        {% for s in agency.services %}
+          <li>{{ s }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if agency.testimonials and agency.testimonials.length %}
+      <h2>Client Proof</h2>
+      {% for t in agency.testimonials %}
+        <blockquote>
+          <p>“{{ t.quote }}”</p>
+          <footer>— {{ t.author }}, {{ t.company }}</footer>
+        </blockquote>
+      {% endfor %}
+    {% endif %}
+
+    {% if agency.website %}
+      <p>
+        <a
+          class="btn btn-primary"
+          href="{{ agency.website }}?utm_source=digitalagencyradar&utm_medium=profile&utm_campaign={{ agency.id }}"
+          rel="nofollow sponsored noopener"
+          target="_blank"
+        >
+          Visit Website
+        </a>
+      </p>
+    {% endif %}
+  </div>
+</section>
