@@ -1,0 +1,197 @@
+---
+layout: layouts/base.njk
+pageType: listicle
+eleventyComputed:
+  pageTitle: "{{ pageTitle or (title ~ ' | ' ~ site.name) }}"
+---
+
+{% set listicleAgencies = agencies | hydrateListicle(entries or [], {
+  serviceKey: serviceKey,
+  industryKey: industryKey,
+  locationQuery: locationQuery
+}) %}
+{% set locationLabel = location or "Global" %}
+{% set serviceLabel = service or serviceKey or "Digital Marketing" %}
+
+<section class="editorial-hero">
+  <div class="container container-narrow-lg">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span>
+      {% if locationHref %}
+        <a href="{{ locationHref }}">{{ locationLabel }}</a> <span>/</span>
+      {% endif %}
+      <span>{{ serviceLabel }}</span>
+    </nav>
+
+    <h1>{{ title }}</h1>
+
+    {% if hero %}
+      <div class="intro-copy"><p>{{ hero }}</p></div>
+    {% endif %}
+
+    {% if content | trim %}
+      <div class="intro-copy" id="hero-intro-more">
+        {{ content | safe }}
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="read-more-btn" aria-expanded="false">Read more ↓</button>
+    {% endif %}
+
+    <div class="hero-pills">
+      <span class="pill-dark">NO PAY-TO-RANK · {{ locationLabel | upper }} INDEX</span>
+      <span class="pill-outline">{{ listicleAgencies.length }} AGENCIES REVIEWED</span>
+      <span class="pill-outline">UPDATED {{ site.year }}</span>
+    </div>
+
+    <nav class="anchor-nav" aria-label="On this page">
+      <a href="#at-a-glance">At a Glance</a>
+      <a href="#directory">Global Rankings</a>
+      <a href="#methodology">Methodology</a>
+      {% if faq and faq.length %}
+        <a href="#faq">FAQ</a>
+      {% endif %}
+    </nav>
+  </div>
+</section>
+
+<section class="section" id="at-a-glance">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Quick Comparison</p>
+      <h2>{{ locationLabel }} {{ serviceLabel }} at a Glance</h2>
+    </div>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Agency</th>
+            <th>Best For</th>
+            <th>Min. Budget</th>
+            <th>Public Rating</th>
+            <th>Website</th>
+          </tr>
+        </thead>
+        <tbody id="glance-tbody">
+          {% for agency in listicleAgencies %}
+            <tr data-agency-id="{{ agency.id }}">
+              <td class="rank-mono">#{{ loop.index | padRank }}</td>
+              <td>
+                {% if agency.claimed %}
+                  <a href="/profile/{{ agency.id }}/" class="table-agency">{{ agency.name }}</a>
+                {% else %}
+                  <a href="#agency-{{ agency.id }}" class="table-agency">{{ agency.name }}</a>
+                {% endif %}
+              </td>
+              <td>{{ agency.bestFor }}</td>
+              <td>{{ agency.minBudgetLabel }}</td>
+              <td>★ {{ agency.publicRating }} ({{ agency.reviewCount }})</td>
+              <td>
+                <a
+                  href="{{ agency.website }}?utm_source=digitalagencyradar&utm_medium=table&utm_campaign={{ agency.id }}"
+                  target="_blank"
+                  rel="{% if agency.sponsored %}sponsored noopener noreferrer{% else %}noopener noreferrer{% endif %}"
+                >
+                  Visit ↗
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="directory">
+  <div class="container container-narrow-lg">
+    <div class="section-head">
+      <p class="kicker">{{ locationLabel }} Rankings</p>
+      <h2>The Best {{ serviceLabel }} Agencies</h2>
+      <p>Each agency is scored on a 100-point rubric covering public ratings, pricing clarity, case study proof, and profile freshness.</p>
+    </div>
+
+    <div class="results-toolbar">
+      <span class="results-count" id="results-count">Showing {{ listicleAgencies.length }} of {{ listicleAgencies.length }} agencies</span>
+      <div class="toolbar-right">
+        <button type="button" class="reset-link" id="reset-btn">✕ Clear filters</button>
+        <select class="sort-select" id="sort-select" aria-label="Sort listings">
+          <option value="score">Sort: Directory Score</option>
+          <option value="rating">Sort: Public Rating</option>
+          <option value="budget-asc">Sort: Min. Budget (Low–High)</option>
+          <option value="reviews">Sort: Review Volume</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="directory-list" id="directory-list">
+      {% for agency in listicleAgencies %}
+        {% include "partials/agency-row.njk" %}
+      {% endfor %}
+    </div>
+
+    <div class="empty-box" id="empty-box">
+      <h3 style="font-family:var(--font-display);margin-bottom:6px;">No matching agencies found</h3>
+      <p style="color:var(--ink-muted);font-size:0.9rem;margin-bottom:16px;">Try clearing your filters to view the full shortlist.</p>
+      <button type="button" class="btn btn-ink btn-sm" id="empty-reset">Reset All Filters</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="methodology">
+  <div class="container container-narrow-lg">
+    <div class="methodology-box">
+      <h3>How We Ranked These Agencies</h3>
+      <p>Rankings are calculated using consistent, verifiable public signals:</p>
+      <ul class="check-list">
+        {% for pillar in site.scoringPillars %}
+          <li><strong>{{ pillar.title }} ({{ pillar.weight }}):</strong> {{ pillar.description }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% if faq and faq.length %}
+  <section class="section section-alt" id="faq">
+    <div class="container container-narrow-lg">
+      <div class="section-head">
+        <p class="kicker">Common Questions</p>
+        <h2>FAQ — {{ serviceLabel }}</h2>
+      </div>
+      {% for item in faq %}
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>{{ item.q }}</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a"><p>{{ item.a }}</p></div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Keep Exploring</p>
+      <h2>Targeted Directories</h2>
+    </div>
+    <div class="target-grid">
+      {% for cat in site.homeCategories %}
+        <a href="{{ cat.href }}" class="target-card tall">
+          <span class="target-tag">{{ cat.count }}</span>
+          <strong>{{ cat.title }}</strong>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>Run a top agency in {{ locationLabel }}?</h2>
+    <p>Submit your profile to be considered for this ranking. Free standard listing with domain verification.</p>
+    <button type="button" class="btn btn-light" data-open-submit>Submit Your Agency →</button>
+  </div>
+</section>
