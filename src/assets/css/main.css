@@ -981,6 +981,44 @@ button, input, select, textarea {
   min-height: 52px;
 }
 
+/* Keep category pills and sort dropdown aligned on a single row above the directory */
+.filter-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+/* Allow pills to wrap cleanly while sharing horizontal space with the sort control */
+.filter-toolbar-row .filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Prevent the sort dropdown from shrinking or colliding with the pill group */
+.filter-toolbar-row .sort-select {
+  flex-shrink: 0;
+}
+
+/* Editorial typography and spacing for the filtered empty state */
+.empty-box h3 {
+  font-family: var(--font-serif);
+  margin-bottom: 6px;
+}
+
+.empty-box p {
+  color: var(--slate);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+
 @media (max-width: 1024px) {
   .hero-layout,
   .criteria-grid { grid-template-columns: 1fr; }
