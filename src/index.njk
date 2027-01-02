@@ -33,14 +33,14 @@ footerLabel: Independent Digital Marketing Directory
       <div class="hero-graphic" aria-hidden="true">
         <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="24" y="24" width="352" height="272" rx="14" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
-          <rect x="30" y="30" width="352" height="272" rx="14" fill="none" stroke="#E3D6BC" stroke-width="1.5" />
-          <rect x="66" y="184" width="52" height="82" rx="8" fill="#141413" />
-          <rect x="136" y="138" width="52" height="128" rx="8" fill="#174E36" />
-          <rect x="206" y="84" width="52" height="182" rx="8" fill="#FF5416" />
-          <rect x="276" y="118" width="52" height="148" rx="8" fill="#F3EAD6" stroke="#141413" stroke-width="1.8" />
-          <path d="M78 164 C132 146, 174 106, 232 62 C266 38, 304 48, 330 70" stroke="#141413" stroke-width="2.6" stroke-linecap="round" />
-          <circle cx="232" cy="62" r="6" fill="#FF5416" stroke="#141413" stroke-width="2" />
-          <circle cx="162" cy="118" r="5" fill="#174E36" />
+          <rect x="30" y="30" width="352" height="272" rx="14" fill="none" stroke="#E4E1DA" stroke-width="1.5" />
+          <rect x="66" y="184" width="52" height="82" rx="8" fill="#141517" />
+          <rect x="136" y="138" width="52" height="128" rx="8" fill="#0E5A46" />
+          <rect x="206" y="84" width="52" height="182" rx="8" fill="#B45309" />
+          <rect x="276" y="118" width="52" height="148" rx="8" fill="#F7F6F2" stroke="#141517" stroke-width="1.8" />
+          <path d="M78 164 C132 146, 174 106, 232 62 C266 38, 304 48, 330 70" stroke="#141517" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="232" cy="62" r="6" fill="#0E5A46" stroke="#141517" stroke-width="2" />
+          <circle cx="162" cy="118" r="5" fill="#B45309" />
         </svg>
       </div>
     </div>
@@ -169,28 +169,27 @@ footerLabel: Independent Digital Marketing Directory
       </div>
     </div>
 
-    <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter agencies by service">
-      <button type="button" class="filter-pill is-active" data-filter-service="All" data-filter-title="Top Rated Digital Marketing Agencies">All ({{ homeAgencies.length }})</button>
-      <button type="button" class="filter-pill" data-filter-service="Full-Service" data-filter-title="Top Rated Full-Service Agencies">Full-Service</button>
-      <button type="button" class="filter-pill" data-filter-service="SEO" data-filter-title="Top Rated SEO Agencies">SEO &amp; Content</button>
-      <button type="button" class="filter-pill" data-filter-service="Google Ads" data-filter-title="Top Rated Paid Media Agencies">Paid Media</button>
-      <button type="button" class="filter-pill" data-filter-service="eCommerce" data-filter-title="Top Rated eCommerce Agencies">eCommerce</button>
-      <button type="button" class="filter-pill" data-filter-service="Social" data-filter-title="Top Rated Social Media Agencies">Social</button>
-      <button type="button" class="filter-pill" data-filter-service="CRO" data-filter-title="Top Rated CRO Agencies">CRO</button>
+    <div class="filter-toolbar-row">
+      <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter agencies by service">
+        <button type="button" class="filter-pill is-active" data-filter-service="All" data-filter-title="Top Rated Digital Marketing Agencies">All ({{ homeAgencies.length }})</button>
+        <button type="button" class="filter-pill" data-filter-service="Full-Service" data-filter-title="Top Rated Full-Service Agencies">Full-Service</button>
+        <button type="button" class="filter-pill" data-filter-service="SEO" data-filter-title="Top Rated SEO Agencies">SEO &amp; Content</button>
+        <button type="button" class="filter-pill" data-filter-service="Google Ads" data-filter-title="Top Rated Paid Media Agencies">Paid Media</button>
+        <button type="button" class="filter-pill" data-filter-service="eCommerce" data-filter-title="Top Rated eCommerce Agencies">eCommerce</button>
+        <button type="button" class="filter-pill" data-filter-service="Social" data-filter-title="Top Rated Social Media Agencies">Social</button>
+        <button type="button" class="filter-pill" data-filter-service="CRO" data-filter-title="Top Rated CRO Agencies">CRO</button>
+      </div>
+
+      <select class="sort-select" id="sort-select" aria-label="Sort listings">
+        <option value="score">Sort: Directory Score</option>
+        <option value="rating">Sort: Public Rating</option>
+        <option value="budget-asc">Sort: Min. Budget (Low–High)</option>
+        <option value="reviews">Sort: Review Volume</option>
+      </select>
     </div>
 
-    <div class="results-toolbar">
-      <span class="results-count" id="results-count" style="display:none;"></span>
-      <button type="button" class="reset-link" id="reset-btn" style="display:none;"></button>
-      <div class="toolbar-right" style="margin-left:auto;">
-        <select class="sort-select" id="sort-select" aria-label="Sort listings">
-          <option value="score">Sort: Directory Score</option>
-          <option value="rating">Sort: Public Rating</option>
-          <option value="budget-asc">Sort: Min. Budget (Low–High)</option>
-          <option value="reviews">Sort: Review Volume</option>
-        </select>
-      </div>
-    </div>
+    <span class="results-count" id="results-count" style="display:none;"></span>
+    <button type="button" class="reset-link" id="reset-btn" style="display:none;"></button>
 
     <div class="directory-list" id="directory-list">
       {% for agency in homeAgencies %}
@@ -199,8 +198,8 @@ footerLabel: Independent Digital Marketing Directory
     </div>
 
     <div class="empty-box" id="empty-box">
-      <h3 style="font-family:var(--font-serif);margin-bottom:6px;">No matching agencies found</h3>
-      <p style="color:var(--slate);font-size:0.9rem;margin-bottom:16px;">Try broadening your agency keyword or location filter.</p>
+      <h3>No matching agencies found</h3>
+      <p>Try broadening your agency keyword or location filter.</p>
       <button type="button" class="btn btn-ink btn-sm" id="empty-reset">Reset All Filters</button>
     </div>
   </div>
