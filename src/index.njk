@@ -170,9 +170,9 @@ footerLabel: Independent Digital Marketing Directory
     </div>
 
     <div class="results-toolbar">
-      <span class="results-count" id="results-count">Showing {{ homeAgencies.length }} of {{ homeAgencies.length }} agencies</span>
-      <div class="toolbar-right">
-        <button type="button" class="reset-link" id="reset-btn">✕ Clear filters</button>
+      <span class="results-count" id="results-count" style="display:none;"></span>
+      <button type="button" class="reset-link" id="reset-btn" style="display:none;"></button>
+      <div class="toolbar-right" style="margin-left:auto;">
         <select class="sort-select" id="sort-select" aria-label="Sort listings">
           <option value="score">Sort: Directory Score</option>
           <option value="rating">Sort: Public Rating</option>
