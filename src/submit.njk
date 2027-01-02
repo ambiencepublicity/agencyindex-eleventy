@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+pageType: submit
+permalink: /submit/
+eleventyComputed:
+  pageTitle: "Submit Your Agency | {{ site.name }}"
+---
+
+<section class="section section-paper">
+  <div class="container container-narrow-lg" style="padding: 48px 0;">
+    <p class="kicker">Directory Submissions</p>
+    <h1 style="margin-bottom: 10px;">Submit Your Agency</h1>
+    <p class="hero-lead" style="margin-bottom: 28px;">
+      Share your agency details for review. Standard listings are free after domain verification.
+    </p>
+
+    <form class="submit-form" action="#" method="post" style="display: grid; gap: 16px; max-width: 640px;">
+      <div>
+        <label for="agency-name">Agency Name</label>
+        <input id="agency-name" name="agencyName" type="text" required />
+      </div>
+
+      <div>
+        <label for="agency-website">Website URL</label>
+        <input id="agency-website" name="website" type="url" placeholder="https://example.com" required />
+      </div>
+
+      <div>
+        <label for="agency-location">Primary HQ (City, Country)</label>
+        <input id="agency-location" name="location" type="text" placeholder="Lagos, Nigeria" required />
+      </div>
+
+      <div>
+        <label for="agency-service">Primary Service</label>
+        <select id="agency-service" name="primaryService" required>
+          <option value="SEO">SEO &amp; Organic Search</option>
+          <option value="Google Ads">Google Ads &amp; PPC</option>
+          <option value="Web Development">Web Development</option>
+          <option value="eCommerce">eCommerce Growth</option>
+          <option value="Social">Social Media &amp; Creator</option>
+          <option value="Content">Content &amp; Digital PR</option>
+          <option value="Full-Service">Full-Service Digital</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="agency-summary">Short Summary</label>
+        <textarea id="agency-summary" name="summary" rows="4" required></textarea>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-accent">Submit for Review →</button>
+      </div>
+    </form>
+  </div>
+</section>
