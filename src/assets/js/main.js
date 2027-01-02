@@ -20,42 +20,18 @@
     });
   }
 
-  // Submit / Claim Modal
-  const submitModal = $("submit-modal");
-  const openSubmit = (agencyId = "") => {
-    if (mobileMenu) mobileMenu.classList.remove("open");
-    if (submitModal) {
-      const claimInput = submitModal.querySelector("[name='agencyId'], #claim-agency-id");
-      if (claimInput) claimInput.value = agencyId;
-      submitModal.classList.add("open");
-    }
-  };
-  const closeSubmit = () => {
-    if (submitModal) submitModal.classList.remove("open");
-  };
-
-  document.querySelectorAll("[data-open-submit]").forEach((el) => {
-    el.addEventListener("click", (e) => {
-      if (el.tagName === "A") e.preventDefault();
-      openSubmit(el.dataset.claimAgency || "");
-    });
-  });
-
-  const closeBtn = $("close-submit-modal");
-  if (closeBtn) closeBtn.addEventListener("click", closeSubmit);
-  if (submitModal) {
-    submitModal.addEventListener("click", (e) => {
-      if (e.target === submitModal) closeSubmit();
-    });
-  }
-
+  // Dedicated /submit/ & /claim/ page form feedback (if present on those routes)
+  const pageType = document.body?.dataset?.page || "";
   const submitForm = $("submit-form");
-  if (submitForm) {
+  if (submitForm && (pageType === "submit" || pageType === "claim")) {
     submitForm.addEventListener("submit", (e) => {
       e.preventDefault();
       submitForm.reset();
-      closeSubmit();
-      showToast("Agency profile submitted for review.");
+      showToast(
+        pageType === "claim"
+          ? "Claim verification request submitted for review."
+          : "Agency profile submitted for review."
+      );
     });
   }
 
@@ -152,7 +128,7 @@
       listEl.appendChild(row);
       const badge = row.querySelector("[data-rank-badge]");
       if (badge) {
-        badge.textContent = String(idx + 1).padStart(2, "0");
+        badge.textContent = `#${String(idx + 1).padStart(2, "0")}`;
         badge.classList.toggle("top-3", idx < 3);
       }
     });
