@@ -169,7 +169,7 @@ footerLabel: Independent Digital Marketing Directory
       </div>
     </div>
 
-<div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter agencies by service">
+    <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter agencies by service">
       <button type="button" class="filter-pill is-active" data-filter-service="All" data-filter-title="Top Rated Digital Marketing Agencies">All ({{ homeAgencies.length }})</button>
       <button type="button" class="filter-pill" data-filter-service="Full-Service" data-filter-title="Top Rated Full-Service Agencies">Full-Service</button>
       <button type="button" class="filter-pill" data-filter-service="SEO" data-filter-title="Top Rated SEO Agencies">SEO &amp; Content</button>
@@ -192,19 +192,6 @@ footerLabel: Independent Digital Marketing Directory
       </div>
     </div>
 
-    <div class="results-toolbar">
-      <span class="results-count" id="results-count" style="display:none;"></span>
-      <button type="button" class="reset-link" id="reset-btn" style="display:none;"></button>
-      <div class="toolbar-right" style="margin-left:auto;">
-        <select class="sort-select" id="sort-select" aria-label="Sort listings">
-          <option value="score">Sort: Directory Score</option>
-          <option value="rating">Sort: Public Rating</option>
-          <option value="budget-asc">Sort: Min. Budget (Low–High)</option>
-          <option value="reviews">Sort: Review Volume</option>
-        </select>
-      </div>
-    </div>
-
     <div class="directory-list" id="directory-list">
       {% for agency in homeAgencies %}
         {% include "partials/agency-row.njk" %}
@@ -212,8 +199,8 @@ footerLabel: Independent Digital Marketing Directory
     </div>
 
     <div class="empty-box" id="empty-box">
-      <h3 style="font-family:var(--font-display);margin-bottom:6px;">No matching agencies found</h3>
-      <p style="color:var(--ink-muted);font-size:0.9rem;margin-bottom:16px;">Try broadening your agency keyword or location filter.</p>
+      <h3 style="font-family:var(--font-serif);margin-bottom:6px;">No matching agencies found</h3>
+      <p style="color:var(--slate);font-size:0.9rem;margin-bottom:16px;">Try broadening your agency keyword or location filter.</p>
       <button type="button" class="btn btn-ink btn-sm" id="empty-reset">Reset All Filters</button>
     </div>
   </div>
@@ -249,7 +236,7 @@ footerLabel: Independent Digital Marketing Directory
         <h2>Own or Manage a Digital Marketing Agency?</h2>
         <p>Submit your agency profile to be listed across our service, industry, country, and city directories. Free standard listing with quick domain verification.</p>
       </div>
-      <button type="button" class="btn btn-accent" data-open-submit>Submit Your Agency →</button>
+      <a class="btn btn-accent" href="/submit/">Submit Your Agency →</a>
     </div>
   </div>
 </section>
