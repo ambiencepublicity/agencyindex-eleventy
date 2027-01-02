@@ -76,7 +76,7 @@
       {% if agency.claimed %}
         <a class="btn btn-outline btn-sm" href="/profile/{{ agency.id }}/">View Profile</a>
       {% else %}
-        <button type="button" class="btn btn-outline btn-sm" data-claim-agency="{{ agency.id }}" data-open-submit>Claim Listing</button>
+        <a class="btn btn-outline btn-sm" href="/claim/?agency={{ agency.id }}">Claim Listing</a>
       {% endif %}
       <button type="button" class="btn btn-outline btn-sm" data-expand="{{ agency.id }}">Specs &amp; Data ▾</button>
     </div>
