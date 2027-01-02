@@ -37,6 +37,7 @@ export default function (eleventyConfig) {
     const needle = String(locationQuery).toLowerCase();
     return agencies.filter((a) => {
       const haystack = [a.country, a.city, a.hqShort, a.location]
+        .flat()
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
@@ -50,8 +51,6 @@ export default function (eleventyConfig) {
   });
 
   // Usage: agencies | hydrateListicle(overrides, filters)
-  // Merges master agencies.json with optional overrides [{ id, sponsored, description, logo }]
-  // and pins sponsored agencies to the top while preserving score order within each tier.
   eleventyConfig.addFilter(
     "hydrateListicle",
     (allAgencies = [], overrides = [], filters = {}) => {
@@ -68,7 +67,7 @@ export default function (eleventyConfig) {
               ...base,
               logo: ov.logo || base.logo || "monogram",
               summary: ov.description || base.summary,
-              sponsored: Boolean(ov.sponsored),
+              sponsored: Boolean(ov.sponsored ?? base.sponsored),
               claimed: Boolean(base.claimed),
             };
           })
@@ -94,6 +93,7 @@ export default function (eleventyConfig) {
           const needle = String(filters.locationQuery).toLowerCase();
           rows = rows.filter((a) => {
             const haystack = [a.country, a.city, a.hqShort, a.location]
+              .flat()
               .filter(Boolean)
               .join(" ")
               .toLowerCase();
@@ -115,8 +115,10 @@ export default function (eleventyConfig) {
     }
   );
 
-  // Serialize JSON safely for client-side progressive enhancement
-  eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
+  // Serialize JSON safely for inline <script> tags
+  eleventyConfig.addFilter("json", (value) =>
+    JSON.stringify(value).replace(/</g, "\\u003c")
+  );
 
   return {
     dir: {
