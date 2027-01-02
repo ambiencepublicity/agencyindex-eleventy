@@ -818,6 +818,108 @@ button, input, select, textarea {
   display: block;
 }
 
+/* Scoring Methodology Band */
+.criteria-band .section-eyebrow {
+  color: #6ee7b7;
+}
+
+.criteria-band .section-title {
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.criteria-band p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+  max-width: 520px;
+}
+
+.signal-weight {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+  margin-bottom: 6px;
+}
+
+.signal-card h4 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.signal-card p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.74);
+  margin: 0;
+}
+
+/* Submit Band */
+.submit-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.submit-box h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.submit-box p {
+  color: var(--slate);
+  font-size: 0.94rem;
+  max-width: 620px;
+}
+
+/* Footer */
+.footer .brand {
+  margin-bottom: 10px;
+}
+
+.footer-grid > div > p {
+  font-size: 0.86rem;
+  color: var(--slate);
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.footer h4 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.footer ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--slate);
+}
+
+.footer ul a:hover {
+  color: var(--pine);
+}
+
+
 @media (max-width: 1024px) {
   .hero-layout,
   .criteria-grid { grid-template-columns: 1fr; }
