@@ -1,0 +1,78 @@
+---
+layout: layouts/base.njk
+pageType: claim
+permalink: /claim/
+eleventyComputed:
+  pageTitle: "Claim Agency Listing | {{ site.name }}"
+---
+
+<section class="section section-paper">
+  <div class="container container-narrow-lg" style="padding: 48px 0;">
+    <p class="kicker">Listing Verification</p>
+    <h1 id="claim-heading" style="margin-bottom: 10px;">Claim Your Agency Listing</h1>
+    <p class="hero-lead" id="claim-lead" style="margin-bottom: 28px;">
+      Verify domain ownership to manage your profile, pricing, and public details.
+    </p>
+
+    <form class="submit-form" action="#" method="post" style="display: grid; gap: 16px; max-width: 640px;">
+      <input id="claim-agency-id" name="agencyId" type="hidden" />
+
+      <div>
+        <label for="claim-agency-name">Agency Name</label>
+        <input id="claim-agency-name" name="agencyName" type="text" required />
+      </div>
+
+      <div>
+        <label for="claim-website">Website URL</label>
+        <input id="claim-website" name="website" type="url" placeholder="https://example.com" required />
+      </div>
+
+      <div>
+        <label for="claim-location">Primary HQ</label>
+        <input id="claim-location" name="location" type="text" required />
+      </div>
+
+      <div>
+        <label for="claim-email">Work Email (Matching Domain)</label>
+        <input id="claim-email" name="workEmail" type="email" placeholder="you@agency.com" required />
+      </div>
+
+      <div>
+        <label for="claim-notes">Verification Notes</label>
+        <textarea id="claim-notes" name="notes" rows="3" placeholder="Role at agency, LinkedIn profile, or DNS/email note"></textarea>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-accent">Request Claim Verification →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const agencies = {{ agencies | json | safe }};
+    const params = new URLSearchParams(window.location.search);
+    const agencyId = params.get("agency");
+    if (!agencyId || !Array.isArray(agencies)) return;
+
+    const agency = agencies.find((a) => a.id === agencyId);
+    if (!agency) return;
+
+    const idInput = document.getElementById("claim-agency-id");
+    const nameInput = document.getElementById("claim-agency-name");
+    const siteInput = document.getElementById("claim-website");
+    const locInput = document.getElementById("claim-location");
+    const heading = document.getElementById("claim-heading");
+    const lead = document.getElementById("claim-lead");
+
+    if (idInput) idInput.value = agency.id || "";
+    if (nameInput) nameInput.value = agency.name || "";
+    if (siteInput) siteInput.value = agency.website || "";
+    if (locInput) locInput.value = agency.location || agency.hqShort || "";
+    if (heading && agency.name) heading.textContent = `Claim ${agency.name}`;
+    if (lead && agency.name) {
+      lead.textContent = `Confirm you represent ${agency.name} to request ownership and update listing details.`;
+    }
+  })();
+</script>
