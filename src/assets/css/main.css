@@ -919,6 +919,67 @@ button, input, select, textarea {
   color: var(--pine);
 }
 
+/* Hero spacing & segmented search bar */
+.hero-lead {
+  margin-bottom: 24px;
+}
+
+.hero-guide-label {
+  margin-bottom: 8px;
+}
+
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 8px;
+  align-items: stretch;
+  box-shadow: 0 1px 2px rgba(20, 21, 23, 0.04);
+}
+
+.filter-input-wrap {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.filter-input-wrap:focus-within {
+  background: var(--surface);
+  border-color: var(--pine);
+}
+
+.filter-input-wrap label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate);
+  margin-bottom: 2px;
+}
+
+.filter-input-wrap input,
+.filter-input-wrap select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.filter-bar .btn {
+  padding: 0 20px;
+  min-height: 52px;
+}
 
 @media (max-width: 1024px) {
   .hero-layout,
