@@ -196,65 +196,6 @@ footerLabel: Independent Digital Marketing Directory
   </div>
 </section>
 
-<!-- Browse by Service, Industry, Country & Cities -->
-<section class="section section-paper" id="browse">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="section-eyebrow forest">Directory Index</div>
-        <h2 class="section-title">Browse by Service, Industry, Country &amp; Cities</h2>
-        <p class="section-sub">Jump directly to specialized agency directories across channels, verticals, and global hubs.</p>
-      </div>
-    </div>
-
-    <div class="taxonomy-grid">
-      <div class="tax-card">
-        <h3>By Service</h3>
-        <ul class="tax-list">
-          <li><a class="tax-link" href="/seo-agencies/"><span>SEO &amp; Organic Search</span><span class="tax-count">340+</span></a></li>
-          <li><a class="tax-link" href="/google-ads-agencies/"><span>Google Ads &amp; PPC</span><span class="tax-count">290+</span></a></li>
-          <li><a class="tax-link" href="/web-development-agencies/"><span>Web Development</span><span class="tax-count">230+</span></a></li>
-          <li><a class="tax-link" href="/ecommerce-agencies/"><span>eCommerce Growth</span><span class="tax-count">185+</span></a></li>
-          <li><button type="button" class="tax-btn" data-filter-service="Social"><span>Social Media &amp; Creator</span><span class="tax-count">215+</span></button></li>
-          <li><button type="button" class="tax-btn" data-filter-service="Content"><span>Content &amp; Digital PR</span><span class="tax-count">160+</span></button></li>
-          <li><button type="button" class="tax-btn" data-filter-service="Full-Service"><span>Full-Service Digital</span><span class="tax-count">260+</span></button></li>
-        </ul>
-      </div>
-
-      <div class="tax-card">
-        <h3>By Industry</h3>
-        <ul class="tax-list">
-          {% for ind in site.industries %}
-            <li><button type="button" class="tax-btn" data-filter-industry="{{ ind.name }}"><span>{{ ind.label }}</span><span class="tax-count">{{ ind.count }}</span></button></li>
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div class="tax-card">
-        <h3>By Country</h3>
-        <ul class="tax-list">
-          {% for c in site.countries %}
-            {% if loop.index <= 6 %}
-              <li><button type="button" class="tax-btn" data-filter-location="{{ c.name }}"><span>{{ c.label or c.name }}</span><span class="tax-count">{{ c.count }}</span></button></li>
-            {% endif %}
-          {% endfor %}
-        </ul>
-      </div>
-
-      <div class="tax-card">
-        <h3>By Cities</h3>
-        <ul class="tax-list">
-          {% for city in site.cities %}
-            {% if loop.index <= 6 %}
-              <li><button type="button" class="tax-btn" data-filter-location="{{ city.name }}"><span>{{ city.name }}</span><span class="tax-count">{{ city.count }}</span></button></li>
-            {% endif %}
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Scoring Methodology -->
 <section class="criteria-band" id="scoring">
   <div class="container">
