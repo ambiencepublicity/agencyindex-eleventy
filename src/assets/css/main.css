@@ -981,41 +981,58 @@ button, input, select, textarea {
   min-height: 52px;
 }
 
-/* Keep category pills and sort dropdown aligned on a single row above the directory */
+/* Keep category pills on the left and the sort dropdown pinned on the right */
 .filter-toolbar-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 16px;
+  flex-wrap: nowrap;
   margin-bottom: 16px;
 }
 
-/* Allow pills to wrap cleanly while sharing horizontal space with the sort control */
+/* Single-row scrollable pill strip on desktop so it never forces the sort control down */
 .filter-toolbar-row .filter-pills {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  flex-wrap: nowrap;
   gap: 8px;
   margin-bottom: 0;
-  flex: 1 1 auto;
   min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-/* Prevent the sort dropdown from shrinking or colliding with the pill group */
-.filter-toolbar-row .sort-select {
+.filter-toolbar-row .filter-pills::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent pill buttons from squishing while staying on one line */
+.filter-toolbar-row .filter-pill {
   flex-shrink: 0;
 }
 
-/* Editorial typography and spacing for the filtered empty state */
-.empty-box h3 {
-  font-family: var(--font-serif);
-  margin-bottom: 6px;
+/* Keep the sort control anchored to the far right edge */
+.filter-toolbar-row .sort-select {
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
-.empty-box p {
-  color: var(--slate);
-  font-size: 0.9rem;
-  margin-bottom: 16px;
+/* Allow wrapping only on small viewports */
+@media (max-width: 760px) {
+  .filter-toolbar-row {
+    flex-wrap: wrap;
+  }
+
+  .filter-toolbar-row .filter-pills {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    width: 100%;
+  }
+
+  .filter-toolbar-row .sort-select {
+    margin-left: 0;
+  }
 }
 
 
