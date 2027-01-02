@@ -77,6 +77,7 @@
   const listTitle = $("active-list-title");
   const sortSelect = $("sort-select");
   const glanceTbody = $("glance-tbody");
+  const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
 
   const filterState = {
     query: "",
@@ -86,23 +87,51 @@
     defaultTitle: listTitle ? listTitle.textContent : "",
   };
 
+  function syncPills() {
+    const isDefault =
+      filterState.service === "All" &&
+      !filterState.query &&
+      filterState.location === "All";
+
+    filterPills.forEach((pill) => {
+      const targetService = pill.dataset.filterService || "All";
+      const isActive = isDefault
+        ? targetService === "All"
+        : targetService === filterState.service && !filterState.query && filterState.location === "All";
+      pill.classList.toggle("is-active", isActive);
+    });
+  }
+
+  function matchesService(row, serviceFilter) {
+    if (!serviceFilter || serviceFilter === "All") return true;
+    const needle = String(serviceFilter).trim().toLowerCase();
+    const primary = String(row.dataset.service || "").trim().toLowerCase();
+    if (primary === needle) return true;
+
+    const services = String(row.dataset.services || "")
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    return services.includes(needle);
+  }
+
   function applySortAndFilter() {
     const visible = [];
+    const qNeedle = filterState.query.trim().toLowerCase();
+    const locNeedle = filterState.location.trim().toLowerCase();
 
     allRows.forEach((row) => {
-      const services = (row.dataset.services || "").split(",");
-      const primary = row.dataset.service || "";
-      const loc = (row.dataset.location || "").toLowerCase();
-      const hay = row.dataset.search || "";
+      const loc = String(row.dataset.location || "").toLowerCase();
+      const hay = String(row.dataset.search || "").toLowerCase();
 
       let match = true;
-      if (filterState.service !== "All" && primary !== filterState.service && !services.includes(filterState.service)) {
+      if (!matchesService(row, filterState.service)) {
         match = false;
       }
-      if (filterState.location !== "All" && !loc.includes(filterState.location.toLowerCase())) {
+      if (filterState.location !== "All" && !loc.includes(locNeedle)) {
         match = false;
       }
-      if (filterState.query && !hay.includes(filterState.query.toLowerCase())) {
+      if (qNeedle && !hay.includes(qNeedle)) {
         match = false;
       }
 
@@ -156,17 +185,21 @@
       emptyBox.classList.toggle("visible", visible.length === 0);
     }
     if (resetBtn) {
-      const hasFilter = filterState.query || filterState.service !== "All" || filterState.location !== "All";
-      resetBtn.classList.toggle("visible", Boolean(hasFilter));
+      const hasFilter = Boolean(qNeedle) || filterState.service !== "All" || filterState.location !== "All";
+      resetBtn.classList.toggle("visible", hasFilter);
     }
+
+    syncPills();
   }
 
   function resetAll() {
     filterState.query = "";
     filterState.service = "All";
     filterState.location = "All";
+    filterState.sort = "score";
     if ($("f-query")) $("f-query").value = "";
     if ($("f-location")) $("f-location").value = "All";
+    if (sortSelect) sortSelect.value = "score";
     if (listTitle) listTitle.textContent = filterState.defaultTitle;
     applySortAndFilter();
   }
@@ -201,24 +234,32 @@
     });
   }
 
-  // Homepage Interactive Featured / Category / Taxonomy triggers
+  // Homepage Interactive Featured / Pill / Category triggers
   document.querySelectorAll("[data-filter-service]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterState.service = btn.dataset.filterService;
+      const nextService = btn.dataset.filterService || "All";
+      filterState.service = nextService;
       filterState.query = "";
       filterState.location = "All";
       if ($("f-query")) $("f-query").value = "";
       if ($("f-location")) $("f-location").value = "All";
-      if (listTitle) listTitle.textContent = btn.dataset.filterTitle || `Top Rated ${filterState.service} Agencies`;
+      if (listTitle) {
+        listTitle.textContent =
+          nextService === "All"
+            ? filterState.defaultTitle
+            : btn.dataset.filterTitle || `Top Rated ${nextService} Agencies`;
+      }
       applySortAndFilter();
-      $("top-rated")?.scrollIntoView({ behavior: "smooth" });
+      if (!btn.classList.contains("filter-pill")) {
+        $("top-rated")?.scrollIntoView({ behavior: "smooth" });
+      }
     });
   });
 
   document.querySelectorAll("[data-filter-industry]").forEach((btn) => {
     btn.addEventListener("click", () => {
       filterState.service = "All";
-      filterState.query = btn.dataset.filterIndustry;
+      filterState.query = btn.dataset.filterIndustry || "";
       filterState.location = "All";
       if ($("f-query")) $("f-query").value = filterState.query;
       if ($("f-location")) $("f-location").value = "All";
@@ -230,11 +271,19 @@
 
   document.querySelectorAll("[data-filter-location]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      filterState.location = btn.dataset.filterLocation;
+      filterState.location = btn.dataset.filterLocation || "All";
       if ($("f-location")) $("f-location").value = filterState.location;
-      if (listTitle) listTitle.textContent = `Top Rated Digital Marketing Agencies in ${filterState.location}`;
+      if (listTitle) {
+        listTitle.textContent =
+          filterState.location === "All"
+            ? filterState.defaultTitle
+            : `Top Rated Digital Marketing Agencies in ${filterState.location}`;
+      }
       applySortAndFilter();
       $("top-rated")?.scrollIntoView({ behavior: "smooth" });
     });
   });
+
+  // Sync initial pill state on load
+  syncPills();
 })();
